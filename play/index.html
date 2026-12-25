@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operation Sandstorm 沙岭</title><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+#load{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#14181f;color:#e9e4d8;font:18px/1.6 'Barlow Condensed','Microsoft YaHei','PingFang SC',system-ui,sans-serif}
+#load b{font:400 italic clamp(44px,9vw,92px)/1 Anton,Impact,sans-serif;color:#fff8e8}
+#load progress{width:min(420px,80vw);height:6px;appearance:none;border:0;background:#343c49}
+#load progress::-webkit-progress-bar{background:#343c49}#load progress::-webkit-progress-value{background:#ffc436}#load progress::-moz-progress-bar{background:#ffc436}
+#load p{margin:0;max-width:34em}#load a{color:#ffc436}
+#load button{font:inherit;font-weight:700;background:#ffc436;color:#14181f;border:0;padding:10px 32px;cursor:pointer}
+#load [hidden]{display:none}
+</style></head><body><canvas id="scene"></canvas><div id="hud"></div>
+<div id="load"><b>SANDSTORM</b><progress max="1" value="0" aria-label="加载进度"></progress><p role="status">正在加载… / Loading…</p><button hidden type="button"></button><a href="../">游戏介绍 / About</a></div>
+<script>
+(()=>{
+const box=document.getElementById('load'),bar=box.querySelector('progress'),text=box.querySelector('p'),button=box.querySelector('button')
+const total=17410580
+const stop=(message,label,action)=>{bar.hidden=true;text.textContent=message;button.hidden=!label;button.textContent=label||'';button.onclick=()=>{button.hidden=true;bar.hidden=false;action()}}
+async function load(){
+ try{
+  text.textContent='正在加载… / Loading…'
+  const response=await fetch('../Sandstorm.html',{cache:'no-cache'})
+  if(!response.ok)throw Error(response.status)
+  const reader=response.body.getReader(),parts=[];let got=0
+  for(;;){const {done,value}=await reader.read();if(done)break
+   parts.push(value);got+=value.length;bar.value=got/total
+   text.textContent='正在加载 '+Math.min(100,Math.floor(got/total*100))+'% / Loading'}
+  // Sandstorm.html is the whole game in one file. Take its styles and script from it.
+  const page=await new Blob(parts).text()
+  if(!page.trimEnd().endsWith('</html>'))throw Error('incomplete')
+  const cut=(a,b)=>{const i=page.indexOf(a)+a.length;return page.slice(i,page.indexOf(b,i))}
+  const style=document.createElement('style')
+  style.textContent=[...page.slice(0,page.indexOf('<script>')).matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n')
+  document.head.prepend(style)
+  text.textContent='正在准备地图… / Preparing the map…'
+  await new Promise(r=>setTimeout(r,60))
+  let failed=null
+  const note=e=>{failed=e.message||'error'}
+  addEventListener('error',note)
+  const script=document.createElement('script'),url=URL.createObjectURL(new Blob([cut('<script>','<\/script>')],{type:'text/javascript'}))
+  script.onload=()=>{removeEventListener('error',note);URL.revokeObjectURL(url)
+   if(failed)return stop('游戏无法启动，请更新浏览器并开启硬件加速。/ The game could not start. Update your browser and turn on hardware acceleration.','')
+   box.remove()}
+  script.src=url;document.body.append(script)
+ }catch{stop('加载中断，请检查网络。/ The download was interrupted.','重试 / Retry',load)}
+}
+const gl=document.createElement('canvas').getContext('webgl2')
+if(!gl)stop('这个浏览器不支持 WebGL 2，请用新版 Chrome 或 Edge。/ This browser has no WebGL 2. Please use a current Chrome or Edge.','')
+else{gl.getExtension('WEBGL_lose_context')?.loseContext()
+ if(matchMedia('(any-pointer:fine)').matches)load()
+ else stop('这个游戏需要键盘和鼠标，请用电脑打开。/ This game needs a keyboard and mouse. Please open it on a computer.','仍要加载 / Load anyway',load)}
+})()
+</script></body></html>
