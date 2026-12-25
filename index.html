@@ -1,1 +1,96 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operation Sandstorm · 沙岭</title><meta http-equiv="refresh" content="0;url=./Sandstorm.html"><body style="background:#101923;color:white"><a style="color:#ffd472" href="./Sandstorm.html">进入沙岭 · Operation Sandstorm</a></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operation Sandstorm 沙岭 · 浏览器里的 5v5 战术射击</title>
+<meta name="description" content="打开网页就能玩的 5v5 爆破战术射击游戏。A free 5v5 bomb-defusal shooter that runs in your browser.">
+<meta property="og:title" content="Operation Sandstorm 沙岭">
+<meta property="og:description" content="打开网页就能玩的 5v5 爆破战术射击。A 5v5 bomb-defusal shooter in your browser.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://michaelyu430.github.io/sandridge-fps/images/hero.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2);font-display:swap}
+:root{--ink:#14181f;--panel:#1c222c;--line:#343c49;--text:#e9e4d8;--dim:#a9afba;--gold:#ffc436;--blue:#7fd0f7}
+*{box-sizing:border-box}img{height:auto}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.7 'Barlow Condensed','Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif;letter-spacing:.01em}
+html[lang=en] body{font-size:20px;line-height:1.5}
+html[lang=en] .zh,html:not([lang=en]) .en{display:none!important}
+a{color:var(--gold)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin:auto}
+.hero{min-height:min(860px,94svh);display:flex;flex-direction:column;background:linear-gradient(90deg,#10141bf2 0,#10141bb8 38%,#10141b00 72%),linear-gradient(0deg,var(--ink) 0,#14181f00 22%),url(images/hero.jpg) 60% 50%/cover}
+.top{display:flex;justify-content:flex-end;gap:12px;padding:22px 0}
+button.lang{font:inherit;font-size:16px;color:var(--text);background:#10141bcc;border:1px solid #ffffff3d;padding:7px 16px;cursor:pointer}
+button.lang:hover{border-color:var(--gold)}
+.lead{margin:auto;padding:20px 0 80px}
+h1{font:400 clamp(58px,10.5vw,124px)/.98 Anton,Impact,sans-serif;font-style:italic;margin:0 0 8px -4px;color:#fff8e8;text-transform:uppercase}
+h1 small{display:block;font:600 clamp(20px,2.6vw,29px)/1.3 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.3em;margin:0 0 6px 5px}
+.lead p{font-size:1.18em;margin:14px 0 28px;max-width:32em}
+.go{display:inline-block;background:var(--gold);color:#14181f;text-decoration:none;font-size:1.35em;font-weight:700;padding:13px 46px;transition:background .15s}
+.go:hover{background:#ffd76e}
+.note{max-width:36em!important;font-size:.92em!important;color:#cfd3da;margin:14px 0 0!important}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section.first{border:0;padding-top:40px}
+h2{font-size:1.9em;line-height:1.25;margin:0 0 10px;font-weight:700;text-wrap:balance}
+section>.wrap>p{max-width:42em;color:var(--dim);margin:0 0 28px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{background:var(--panel);border-top:3px solid var(--gold)}.side.ct{border-color:var(--blue)}
+.side img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.side div{padding:18px 24px 22px}.side h3{margin:0 0 6px;font-size:1.3em;color:var(--gold)}.side.ct h3{color:var(--blue)}.side p{margin:0}
+ul.rules{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+ul.rules li{padding:14px 0;border-bottom:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+figure{margin:0;grid-column:span 2}figure.wide{grid-column:span 3}
+figure img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+figcaption{color:var(--dim);font-size:.94em;padding:6px 0 4px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
+.keys div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+kbd{font:600 16px/1 'Barlow Condensed',sans-serif;border:1px solid #67707f;padding:5px 9px;white-space:nowrap;color:#fff}
+.tips{margin:26px 0 0;padding-left:1.2em;max-width:46em}.tips li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--dim);font-size:.92em}footer p{margin:6px 0;max-width:60em}
+@media(max-width:800px){.sides,ul.rules,.keys{grid-template-columns:1fr}.shots{grid-template-columns:1fr}figure,figure.wide{grid-column:auto}.hero{background:linear-gradient(0deg,var(--ink) 4%,#10141ba8 60%,#10141b80),url(images/hero.jpg) 74% 50%/cover}section{padding:46px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="wrap top"><button class="lang" type="button"><span class="zh" lang="en">English</span><span class="en" lang="zh-CN">中文</span></button></div>
+<div class="wrap lead"><h1><small>OPERATION</small>Sandstorm</h1>
+<p><span class="zh">《沙岭》是一款打开网页就能玩的第一人称战术射击游戏。你和四名机器人队友一队，在沙漠小镇里攻守两个炸弹点，先赢 13 回合获胜。</span><span class="en">A first-person tactical shooter that runs in your browser. Team up with four bots and fight over two bomb sites in a desert town. First to 13 rounds wins.</span></p>
+<a class="go" href="play/"><span class="zh">开始游戏</span><span class="en">Play now</span></a>
+<p class="note"><span class="zh">免费，不用下载或注册。需要电脑、键盘和鼠标，建议用 Chrome 或 Edge。首次加载约 13 MB。</span><span class="en">Free, with nothing to install and no sign-up. Needs a computer with a keyboard and mouse; Chrome or Edge recommended. First load is about 13 MB. In-game text is in Chinese.</span></p></div></header>
+<main>
+<section class="first"><div class="wrap"><h2><span class="zh">五对五，一颗炸弹</span><span class="en">Five against five, one bomb</span></h2>
+<p><span class="zh">这是单人游戏：一名玩家，九名机器人。开局选一边，打满 12 回合后双方交换攻守。</span><span class="en">This is a single-player game: you and nine bots. Pick a side to start. Teams swap after every 12 rounds.</span></p>
+<div class="sides"><div class="side"><img src="images/attack.jpg" alt="" loading="lazy" width="1600" height="900"><div><h3><span class="zh">T 进攻方</span><span class="en">T · Attack</span></h3><p><span class="zh">把炸弹带进 A 点或 B 点安放，再守住 40 秒直到引爆。消灭全部防守方也能获胜。</span><span class="en">Carry the bomb to site A or B, plant it, and hold for 40 seconds until it goes off. Eliminating every defender also wins.</span></p></div></div>
+<div class="side ct"><img src="images/defend.jpg" alt="" loading="lazy" width="1600" height="900"><div><h3><span class="zh">CT 防守方</span><span class="en">CT · Defend</span></h3><p><span class="zh">守住两个炸弹点，拖到两分钟结束。炸弹已安放就去拆：徒手 10 秒，带拆弹钳 5 秒。</span><span class="en">Hold both sites until the two-minute clock runs out. If the bomb is planted, defuse it: 10 seconds by hand, 5 with a kit.</span></p></div></div></div>
+<ul class="rules"><li><span class="zh">每回合开始前用赚到的钱买枪、投掷物和拆弹钳</span><span class="en">Buy guns, grenades and kits with the money you earn each round</span></li><li><span class="zh">34 种枪，各有价格、弹道和换弹速度</span><span class="en">34 guns, each with its own price, spread and reload time</span></li><li><span class="zh">高爆、闪光和烟雾三种投掷物</span><span class="en">High-explosive, flash and smoke grenades</span></li><li><span class="zh">活过一回合可以保留装备，阵亡则重置</span><span class="en">Survive the round and you keep your gear; die and you lose it</span></li></ul></div></section>
+<section><div class="wrap"><h2><span class="zh">地图：沙岭</span><span class="en">The map: Sandridge</span></h2>
+<p><span class="zh">约 100 × 96 米的沙漠老城，长道、短道、中路和地道通向两个炸弹点。</span><span class="en">An old desert town of about 100 × 96 metres. Long, short, mid and the tunnels all lead to the two bomb sites.</span></p>
+<div class="shots">
+<figure class="wide"><img src="images/site-a.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption><span class="zh">A 点</span><span class="en">Site A</span></figcaption></figure>
+<figure class="wide"><img src="images/site-b.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption><span class="zh">B 点</span><span class="en">Site B</span></figcaption></figure>
+<figure><img src="images/mid.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption><span class="zh">中路</span><span class="en">Mid</span></figcaption></figure>
+<figure><img src="images/tunnel.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption><span class="zh">上层地道</span><span class="en">Upper tunnels</span></figcaption></figure>
+<figure><img src="images/b-doors.jpg" alt="" loading="lazy" width="1600" height="900"><figcaption><span class="zh">B 点后门</span><span class="en">B back doors</span></figcaption></figure></div></div></section>
+<section><div class="wrap"><h2><span class="zh">操作</span><span class="en">Controls</span></h2><div class="keys">
+<div><span><span class="zh">移动</span><span class="en">Move</span></span><kbd>W A S D</kbd></div>
+<div><span><span class="zh">瞄准和开火</span><span class="en">Aim and fire</span></span><kbd><span class="zh">鼠标左键</span><span class="en">Left mouse</span></kbd></div>
+<div><span><span class="zh">开镜</span><span class="en">Scope</span></span><kbd><span class="zh">鼠标右键</span><span class="en">Right mouse</span></kbd></div>
+<div><span><span class="zh">换弹</span><span class="en">Reload</span></span><kbd>R</kbd></div>
+<div><span><span class="zh">购买</span><span class="en">Buy</span></span><kbd>B</kbd></div>
+<div><span><span class="zh">安放或拆除炸弹</span><span class="en">Plant or defuse</span></span><kbd><span class="zh">长按 E</span><span class="en">Hold E</span></kbd></div>
+<div><span><span class="zh">静步</span><span class="en">Walk quietly</span></span><kbd>Shift</kbd></div>
+<div><span><span class="zh">蹲下</span><span class="en">Crouch</span></span><kbd>Ctrl</kbd></div>
+<div><span><span class="zh">跳跃</span><span class="en">Jump</span></span><kbd>Space</kbd></div>
+<div><span><span class="zh">主武器、手枪、刀</span><span class="en">Rifle, pistol, knife</span></span><kbd>1 2 3</kbd></div>
+<div><span><span class="zh">高爆、闪光、烟雾</span><span class="en">Explosive, flash, smoke</span></span><kbd>5 6 7</kbd></div>
+<div><span><span class="zh">战绩、暂停</span><span class="en">Scoreboard, pause</span></span><kbd>Tab</kbd><kbd>Esc</kbd></div></div>
+<ul class="tips"><li><span class="zh">停稳再开枪。站住时子弹打向准星，跑动时会散开。</span><span class="en">Stop before you shoot. Shots go to the crosshair when you stand still and scatter when you run.</span></li><li><span class="zh">第一次玩可以先选“步枪练习”，不用管买枪。</span><span class="en">New here? Pick the second tab, 步枪练习 (rifle practice), to skip buying.</span></li></ul></div></section>
+<section><div class="wrap"><h2><span class="zh">准备好了就开始</span><span class="en">Ready when you are</span></h2><p><span class="zh">打不开时，先确认浏览器已更新，并开启了硬件加速。</span><span class="en">If it will not start, update your browser and make sure hardware acceleration is on.</span></p><a class="go" href="play/"><span class="zh">开始游戏</span><span class="en">Play now</span></a></div></section>
+</main>
+<footer><div class="wrap"><p><span class="zh">独立制作的原创游戏，与其他游戏或其发行商没有关联。</span><span class="en">An independent, original game. Not affiliated with any other game or publisher.</span></p>
+<p><span class="zh">使用 Three.js、Anton 与 Barlow Condensed 字体，以及 Poly Haven 的 CC0 材质。</span><span class="en">Built with Three.js, the Anton and Barlow Condensed fonts, and CC0 textures from Poly Haven.</span> <a href="licenses/"><span class="zh">许可证</span><span class="en">Licences</span></a> · <a href="https://github.com/MichaelYu430/sandridge-fps">GitHub</a></p></div></footer>
+<script>
+const root=document.documentElement
+const set=l=>{root.lang=l;document.title=l==='en'?'Operation Sandstorm · 5v5 browser shooter':'Operation Sandstorm 沙岭 · 浏览器里的 5v5 战术射击'}
+let saved;try{saved=localStorage.getItem('sandridge.lang')}catch{}
+set(saved||(/^zh/i.test(navigator.language)?'zh-CN':'en'))
+document.querySelector('.lang').onclick=()=>{set(root.lang==='en'?'zh-CN':'en');try{localStorage.setItem('sandridge.lang',root.lang)}catch{}}
+</script></body></html>
