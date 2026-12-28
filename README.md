@@ -62,3 +62,9 @@ JavaScript、[Three.js](https://threejs.org/)、WebGL 2 和 Web Audio。地图�
 字体为 Anton 和 Barlow Condensed。部分墙面、地面和木材使用 [Poly Haven](https://polyhaven.com/license) 的 CC0 材质。第三方许可证见 [licenses](licenses/)。
 
 独立制作的原创游戏，与其他游戏或其发行商没有关联。An independent, original game, not affiliated with any other game or publisher.
+
+## 开源协议 / License
+
+本项目的原创代码采用 [Apache License 2.0](LICENSE)。原创美术、模型、音效和截图等游戏素材保留所有权利。第三方库、字体和材质各自遵循原有许可。详见 [NOTICE](NOTICE)。
+
+The [Apache License 2.0](LICENSE) covers only the project's original code. All rights are reserved for original game assets, including artwork, models, sound effects and screenshots. Third-party libraries, fonts and textures retain their respective licenses. See [NOTICE](NOTICE).

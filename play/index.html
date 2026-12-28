@@ -15,7 +15,7 @@
 <script>
 (()=>{
 const box=document.getElementById('load'),bar=box.querySelector('progress'),text=box.querySelector('p'),button=box.querySelector('button')
-const total=17410580
+const total=17422296
 const stop=(message,label,action)=>{bar.hidden=true;text.textContent=message;button.hidden=!label;button.textContent=label||'';button.onclick=()=>{button.hidden=true;bar.hidden=false;action()}}
 async function load(){
  try{
